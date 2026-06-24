@@ -1,6 +1,6 @@
 class Paciente < ApplicationRecord
   has_many :consultums
-  has_many :medico, through: :consultums
+  has_many :medicos, through: :consultums
 
   # Validar
   validates :nome, :cpf, presence: true

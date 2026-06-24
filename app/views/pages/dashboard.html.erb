@@ -1,43 +1,117 @@
-<div class="jumbotron">
-  <h1 class="display-4">Bem-vindo(a) à Clínica Médica!</h1>
-  <p class="lead">Selecione uma opção abaixo para gerenciar o sistema.</p>
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="gradient-banner d-flex align-items-center justify-content-between p-4 p-md-5 animate-page-enter">
+      <div>
+        <span class="badge text-white mb-2 px-3 py-2 rounded-pill fs-7 fw-semibold">PAINEL ADMINISTRATIVO</span>
+        <h1 class="display-5 fw-bold text-white mb-2">Olá, <%= current_user.email.split('@').first.capitalize %>!</h1>
+        <p class="lead text-white text-opacity-90 mb-0">Bem-vindo ao sistema de gestão da Clínica Médica. Acompanhe os principais indicadores abaixo.</p>
+      </div>
+      <div class="d-none d-lg-block text-white text-opacity-20">
+        <i class="bi bi-shield-plus" style="font-size: 5.5rem;"></i>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="row">
-
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Pacientes</h5>
-        <p class="card-text">Visualizar, cadastrar ou editar pacientes.</p>
-        <%= link_to "Gerenciar Pacientes", pacientes_path, class: "btn btn-primary" %>
-        <%= link_to "Novo Paciente", new_paciente_path, class: "btn btn-outline-primary" %>
+<!-- Métricas Reais -->
+<div class="row g-4 mb-5 animate-page-enter" style="animation-delay: 0.1s;">
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex align-items-center gap-3">
+      <div class="brand-logo-bg" style="width: 54px; height: 54px; border-radius: 14px; background: rgba(79, 70, 229, 0.1); box-shadow: none;">
+        <i class="bi bi-people text-indigo-600 fs-3" style="color: #4f46e5;"></i>
+      </div>
+      <div>
+        <div class="text-muted fs-7 fw-semibold text-uppercase mb-1">Total de Pacientes</div>
+        <div class="fs-2 fw-bold"><%= @total_pacientes %></div>
       </div>
     </div>
   </div>
 
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Médicos</h5>
-        <p class="card-text">Visualizar, cadastrar ou editar médicos.</p>
-        <%= link_to "Gerenciar Médicos", medicos_path, class: "btn btn-primary" %>
-        <%= link_to "Novo Médico", new_medico_path, class: "btn btn-outline-primary" %>
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex align-items-center gap-3">
+      <div class="brand-logo-bg" style="width: 54px; height: 54px; border-radius: 14px; background: rgba(124, 58, 237, 0.1); box-shadow: none;">
+        <i class="bi bi-person-vcard text-violet-600 fs-3" style="color: #7c3aed;"></i>
+      </div>
+      <div>
+        <div class="text-muted fs-7 fw-semibold text-uppercase mb-1">Total de Médicos</div>
+        <div class="fs-2 fw-bold"><%= @total_medicos %></div>
       </div>
     </div>
   </div>
 
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title">Consultas</h5>
-        <p class="card-text">Marcar novas consultas ou ver o histórico.</p>
-        <%# Usando o helper 'consultum_index_path' que descobrimos %>
-        <%= link_to "Ver Consultas", consultum_index_path, class: "btn btn-primary" %>
-        <%# Usando o helper padrão de 'new' %>
-        <%= link_to "Marcar Consulta", new_consultum_path, class: "btn btn-success" %>
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex align-items-center gap-3">
+      <div class="brand-logo-bg" style="width: 54px; height: 54px; border-radius: 14px; background: rgba(16, 185, 129, 0.1); box-shadow: none;">
+        <i class="bi bi-calendar3 text-success fs-3" style="color: #10b981;"></i>
+      </div>
+      <div>
+        <div class="text-muted fs-7 fw-semibold text-uppercase mb-1">Consultas Agendadas</div>
+        <div class="fs-2 fw-bold"><%= @total_consultas %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="h4 fw-bold mb-4 text-slate-700 animate-page-enter" style="animation-delay: 0.15s;">Atalhos de Gerenciamento</h2>
+
+<div class="row g-4 animate-page-enter" style="animation-delay: 0.2s;">
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-people-fill text-indigo-600 fs-4" style="color: #4f46e5;"></i>
+          <h3 class="h5 fw-bold mb-0">Pacientes</h3>
+        </div>
+        <p class="text-muted fs-6 mb-4">Gerencie as informações dos pacientes cadastrados, visualize prontuários e faça novos registros de atendimento.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <%= link_to pacientes_path, class: "btn btn-primary d-flex align-items-center gap-1 flex-grow-1 justify-content-center" do %>
+          <i class="bi bi-folder2-open"></i> Gerenciar
+        <% end %>
+        <%= link_to new_paciente_path, class: "btn btn-secondary d-flex align-items-center justify-content-center" do %>
+          <i class="bi bi-plus-lg"></i>
+        <% end %>
       </div>
     </div>
   </div>
 
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-person-vcard-fill text-violet-600 fs-4" style="color: #7c3aed;"></i>
+          <h3 class="h5 fw-bold mb-0">Médicos</h3>
+        </div>
+        <p class="text-muted fs-6 mb-4">Gerencie o corpo clínico, especialidades, registros de CRM e atualize as informações de contato dos médicos.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <%= link_to medicos_path, class: "btn btn-primary d-flex align-items-center gap-1 flex-grow-1 justify-content-center" do %>
+          <i class="bi bi-folder2-open"></i> Gerenciar
+        <% end %>
+        <%= link_to new_medico_path, class: "btn btn-secondary d-flex align-items-center justify-content-center" do %>
+          <i class="bi bi-plus-lg"></i>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <div class="glass-card hover-up h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-calendar3-event text-success fs-4" style="color: #10b981;"></i>
+          <h3 class="h5 fw-bold mb-0">Consultas</h3>
+        </div>
+        <p class="text-muted fs-6 mb-4">Acompanhe a agenda médica, marque consultas para os pacientes e gerencie os horários de atendimento da clínica.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <%= link_to consultas_path, class: "btn btn-primary d-flex align-items-center gap-1 flex-grow-1 justify-content-center" do %>
+          <i class="bi bi-calendar-check"></i> Ver Consultas
+        <% end %>
+        <%= link_to new_consulta_path, class: "btn btn-secondary d-flex align-items-center justify-content-center" do %>
+          <i class="bi bi-plus-lg"></i>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>

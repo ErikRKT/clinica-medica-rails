@@ -3,6 +3,8 @@ require "test_helper"
 class MedicosControllerTest < ActionDispatch::IntegrationTest
   setup do
     @medico = medicos(:one)
+    @user = users(:one)
+    sign_in @user
   end
 
   test "should get index" do
@@ -17,7 +19,7 @@ class MedicosControllerTest < ActionDispatch::IntegrationTest
 
   test "should create medico" do
     assert_difference("Medico.count") do
-      post medicos_url, params: { medico: { crm: @medico.crm, especialidade: @medico.especialidade, nome: @medico.nome } }
+      post medicos_url, params: { medico: { crm: "CRM-SP 999999", especialidade: @medico.especialidade, nome: "Dr. Novo Medico" } }
     end
 
     assert_redirected_to medico_url(Medico.last)

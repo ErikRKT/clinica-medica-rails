@@ -1,11 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  nome: MyString
-  crm: MyString
-  especialidade: MyString
+  nome: Dr. João Silva
+  crm: CRM-SP 123456
+  especialidade: Cardiologia
 
 two:
-  nome: MyString
-  crm: MyString
-  especialidade: MyString
+  nome: Dra. Maria Souza
+  crm: CRM-RJ 654321
+  especialidade: Pediatria

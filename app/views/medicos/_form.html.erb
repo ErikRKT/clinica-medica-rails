@@ -1,8 +1,13 @@
 <%= form_with(model: medico) do |form| %>
   <% if medico.errors.any? %>
-    <div class="alert alert-danger">
-      <h2><%= pluralize(medico.errors.count, "error") %> impediu este médico de ser salvo:</h2>
-      <ul>
+    <div class="alert alert-custom alert-danger mb-4">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <h4 class="alert-heading h6 fw-bold mb-0">
+          <%= medico.errors.count %> <%= medico.errors.count == 1 ? 'erro' : 'erros' %> impediram este médico de ser salvo:
+        </h4>
+      </div>
+      <ul class="mb-0 ps-3">
         <% medico.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -10,28 +15,30 @@
     </div>
   <% end %>
 
-  <div class="form-group mb-3">
-    <%= form.label :nome, class: "form-label" %>
-    <%= form.text_field :nome, class: "form-control" %>
+  <div class="mb-3">
+    <%= form.label :nome, "Nome Completo", class: "form-label" %>
+    <%= form.text_field :nome, class: "form-control", placeholder: "Ex: Dr. João Silva" %>
   </div>
 
-  <div class="form-group mb-3">
-    <%= form.label :crm, class: "form-label" %>
+  <div class="mb-3">
+    <%= form.label :crm, "Número do CRM", class: "form-label" %>
     <%= form.text_field :crm,
                         class: 'form-control',
-                        placeholder: 'CRM-PI 12345',
+                        placeholder: 'Ex: CRM-PI 12345',
                         pattern: 'CRM-[A-Z]{2} \d{4,6}',
-                        title: 'O formato deve ser: CRM-PI 12345',
+                        title: 'O formato deve ser: CRM-UF 12345',
                         maxlength: 12
     %>
+    <div class="form-text text-muted">Formato esperado: CRM-UF 12345 (Ex: CRM-PI 12345)</div>
   </div>
 
-  <div class="form-group mb-3">
-    <%= form.label :especialidade, class: "form-label" %>
-    <%= form.text_field :especialidade, class: "form-control" %>
+  <div class="mb-4">
+    <%= form.label :especialidade, "Especialidade Médica", class: "form-label" %>
+    <%= form.text_field :especialidade, class: "form-control", placeholder: "Ex: Cardiologia" %>
   </div>
 
-  <div class="actions">
-    <%= form.submit "Salvar", class: "btn btn-primary" %>
+  <div class="actions d-flex gap-2">
+    <%= form.submit "Salvar Médico", class: "btn btn-primary px-4" %>
+    <%= link_to "Cancelar", medicos_path, class: "btn btn-secondary" %>
   </div>
 <% end %>

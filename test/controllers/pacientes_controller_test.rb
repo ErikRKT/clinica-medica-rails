@@ -3,6 +3,8 @@ require "test_helper"
 class PacientesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @paciente = pacientes(:one)
+    @user = users(:one)
+    sign_in @user
   end
 
   test "should get index" do
@@ -17,7 +19,7 @@ class PacientesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create paciente" do
     assert_difference("Paciente.count") do
-      post pacientes_url, params: { paciente: { cpf: @paciente.cpf, data_nascimento: @paciente.data_nascimento, nome: @paciente.nome } }
+      post pacientes_url, params: { paciente: { cpf: "999.999.999-99", data_nascimento: @paciente.data_nascimento, nome: "Novo Paciente" } }
     end
 
     assert_redirected_to paciente_url(Paciente.last)

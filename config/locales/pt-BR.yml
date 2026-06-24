@@ -1,0 +1,42 @@
+pt-BR:
+  hello: "Olá mundo"
+  breadcrumbs:
+    application:
+      root: "Início"
+    pages:
+      pages: "Páginas"
+  helpers:
+    actions: "Ações"
+    links:
+      back: "Voltar"
+      cancel: "Cancelar"
+      confirm: "Tem certeza?"
+      destroy: "Excluir"
+      new: "Novo"
+      edit: "Editar"
+    titles:
+      edit: "Editar %{model}"
+      save: "Salvar %{model}"
+      new: "Novo %{model}"
+      delete: "Excluir %{model}"
+  activerecord:
+    models:
+      medico: "Médico"
+      paciente: "Paciente"
+      consultum: "Consulta"
+      user: "Usuário"
+    attributes:
+      medico:
+        nome: "Nome"
+        crm: "CRM"
+        especialidade: "Especialidade"
+      paciente:
+        nome: "Nome"
+        cpf: "CPF"
+        data_nascimento: "Data de Nascimento"
+      consultum:
+        medico_id: "Médico"
+        medico: "Médico"
+        paciente_id: "Paciente"
+        paciente: "Paciente"
+        data_consulta: "Data da Consulta"

@@ -1,32 +1,32 @@
-class ConsultumController < ApplicationController
+class ConsultasController < ApplicationController
   before_action :authenticate_user!
   before_action :set_consultum, only: %i[ show edit update destroy ]
 
-  # GET /consultum or /consultum.json
+  # GET /consultas or /consultas.json
   def index
-    # Adiciona o .page(params[:page]) do Kaminari
     @consulta = Consultum.order(data_consulta: :desc).page(params[:page])
   end
-  # GET /consultum/1 or /consultum/1.json
+
+  # GET /consultas/1 or /consultas/1.json
   def show
   end
 
-  # GET /consultum/new
+  # GET /consultas/new
   def new
     @consultum = Consultum.new
   end
 
-  # GET /consultum/1/edit
+  # GET /consultas/1/edit
   def edit
   end
 
-  # POST /consultum or /consultum.json
+  # POST /consultas or /consultas.json
   def create
     @consultum = Consultum.new(consultum_params)
 
     respond_to do |format|
       if @consultum.save
-        format.html { redirect_to @consultum, notice: "Consulta marcada!" }
+        format.html { redirect_to consulta_path(@consultum), notice: "Consulta marcada!" }
         format.json { render :show, status: :created, location: @consultum }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -35,11 +35,11 @@ class ConsultumController < ApplicationController
     end
   end
 
-  # PATCH/PUT /consultum/1 or /consultum/1.json
+  # PATCH/PUT /consultas/1 or /consultas/1.json
   def update
     respond_to do |format|
       if @consultum.update(consultum_params)
-        format.html { redirect_to @consultum, notice: "Consulta atualizada.", status: :see_other }
+        format.html { redirect_to consulta_path(@consultum), notice: "Consulta atualizada.", status: :see_other }
         format.json { render :show, status: :ok, location: @consultum }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -48,12 +48,12 @@ class ConsultumController < ApplicationController
     end
   end
 
-  # DELETE /consultum/1 or /consultum/1.json
+  # DELETE /consultas/1 or /consultas/1.json
   def destroy
     @consultum.destroy!
 
     respond_to do |format|
-      format.html { redirect_to consultum_index_path, notice: "Consulta removida do sistema.", status: :see_other }
+      format.html { redirect_to consultas_path, notice: "Consulta removida do sistema.", status: :see_other }
       format.json { head :no_content }
     end
   end

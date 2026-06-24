@@ -1,6 +1,6 @@
 class Medico < ApplicationRecord
   has_many :consultums
-  has_many :paciente, through: :consultums
+  has_many :pacientes, through: :consultums
 
   # Validar
   validates :nome, :crm, :especialidade, presence: true

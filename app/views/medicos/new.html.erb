@@ -1,11 +1,14 @@
-<% content_for :title, "Novo medico" %>
+<% content_for :title, "Novo Médico" %>
 
-<h1>Novo medico</h1>
-
-<%= render "form", medico: @medico %>
-
-<br>
-
-<div>
-  <%= link_to "Voltar para médicos", medicos_path %>
+<div class="row justify-content-center animate-page-enter">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="glass-card">
+      <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom">
+        <i class="bi bi-person-add text-indigo-600 fs-3" style="color: #4f46e5;"></i>
+        <h1 class="h3 fw-bold text-slate-800 mb-0">Cadastrar Novo Médico</h1>
+      </div>
+      
+      <%= render "form", medico: @medico %>
+    </div>
+  </div>
 </div>
